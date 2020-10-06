@@ -38,6 +38,7 @@ This table contains a summary of the design variants in the repository and some 
 | ExaNIC X10   | mqnic_tdma | 2x1    | 256 | 256 |  2K |  10G |
 | ExaNIC X25   | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
 | fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
+| fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  2K |  25G |
 | fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  2K | 100G |
 | NetFPGA SUME | mqnic      | 2x1    | 256 | 512 |  2K |  10G |
 | Alveo U50    | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
