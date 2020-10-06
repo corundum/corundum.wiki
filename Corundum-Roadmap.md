@@ -42,7 +42,7 @@ Supporting new targets that utilize an already-supported FPGA architecture is us
 
 Priority: high priority, medium term
 
-Status: Need hardware
+Status: Procuring hardware
 
 Intel Stratix 10 and Agilex can provide a PCIe gen 4 x16 interface to the host, double the bandwidth of the gen 3x16 or gen 4 x8 interfaces available on Xilinx UltraScale+ devices.  
 
