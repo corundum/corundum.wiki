@@ -8,8 +8,8 @@ This is a summary of the various devices supported by Corundum, including suppor
 | Silicom      | fb2CG@KU15P  | XCKU15P  | Gen 3 x16 | 2x QSFP28  | Y       | N (6)   | Y         |
 | Digilent     | NetFPGA SUME | XC7V690T | Gen 3 x8  | 4x SFP+    | Y       | N (7)   | N (8)     |
 | Xilinx       | Alveo U50    | XCU50    | Gen 3 x16 | 1x QSFP28  | N (4)   | N (6)   | Y         |
-| Xilinx       | Alveo U200   | XCU200   | Gen 3 x16 | 2x QSFP28  | Y       | N (6)   | Y         |
-| Xilinx       | Alveo U250   | XCU250   | Gen 3 x16 | 2x QSFP28  | Y       | N (6)   | Y         |
+| Xilinx       | Alveo U200   | XCU200   | Gen 3 x16 | 2x QSFP28  | Y       | Y (5,6) | Y         |
+| Xilinx       | Alveo U250   | XCU250   | Gen 3 x16 | 2x QSFP28  | Y       | Y (5,6) | Y         |
 | Xilinx       | Alveo U280   | XCU280   | Gen 3 x16 | 2x QSFP28  | N (4)   | N (6)   | Y         |
 | Xilinx       | VCU108       | XCVU095  | Gen 3 x8  | 1x QSFP28  | Y       | Y (5)   | Y         |
 | Xilinx       | VCU118       | XCVU9P   | Gen 3 x16 | 2x QSFP28  | Y       | Y (5)   | Y         |
