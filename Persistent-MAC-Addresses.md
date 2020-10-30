@@ -17,18 +17,19 @@ After reloading the driver, the interfaces should use the new MAC address:
     15: enp1s0d1: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
         link/ether 02:aa:bb:00:00:01 brd ff:ff:ff:ff:ff:ff
 
-| Manufacturer | Board        | sysfs path                                 |
+| Manufacturer | Board        | sysfs path (1)                             |
 |--------------|--------------|--------------------------------------------|
-| Alpha Data   | ADM-PCIE-9V3 | `i2c-X/X-0050/eeprom` (1)                  |
-| Exablaze     | ExaNIC X10   | `i2c-X/X-0050/eeprom` (1)                  |
-| Exablaze     | ExaNIC X25   | `i2c-X/X-0050/eeprom` (1)                  |
-| Xilinx       | Alveo U200   | `i2c-X/X-0074/channel-2/Y-0054/eeprom` (2) |
-| Xilinx       | Alveo U250   | `i2c-X/X-0074/channel-2/Y-0054/eeprom` (2) |
+| Alpha Data   | ADM-PCIE-9V3 | `i2c-X/X-0050/eeprom` (2)                  |
+| Exablaze     | ExaNIC X10   | `i2c-X/X-0050/eeprom` (2)                  |
+| Exablaze     | ExaNIC X25   | `i2c-X/X-0050/eeprom` (2)                  |
+| Xilinx       | Alveo U200   | `i2c-X/X-0074/channel-2/Y-0054/eeprom` (3) |
+| Xilinx       | Alveo U250   | `i2c-X/X-0074/channel-2/Y-0054/eeprom` (3) |
 | Xilinx       | VCU108       | `i2c-X/X-0075/channel-3/Y-0054/eeprom`     |
 | Xilinx       | VCU118       | `i2c-X/X-0075/channel-3/Y-0054/eeprom`     |
 | Xilinx       | VCU1525      | `i2c-X/X-0074/channel-2/Y-0054/eeprom`     |
 | Xilinx       | ZCU106       | `i2c-X/X-0074/channel-0/Y-0054/eeprom`     |
 
 Notes:
-1. Optical module I2C interfaces may appear exactly the same way; confirm correct EEPROM by reading the contents with `xxd` or a hex editor.
-2. MAC address should be read from BMC for these boards, but this is not yet implemented.  Therefore, it is recommended to write the MAC address on the sticker into the EEPROM so that it matches the one from the BMC.  
+1. X and Y are i2c bus numbers that will vary
+2. Optical module I2C interfaces may appear exactly the same way; confirm correct EEPROM by reading the contents with `xxd` or a hex editor.
+3. MAC address should be read from BMC for these boards, but this is not yet implemented.  Therefore, it is recommended to write the MAC address on the sticker into the EEPROM so that it matches the one from the BMC.  
