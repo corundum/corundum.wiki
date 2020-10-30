@@ -4,11 +4,11 @@ When registering network interfaces with the operating system, the driver must p
 
 The driver registers all on-card I2C devices via the Linux I2C subsystem.  Therefore, the MAC address EEPROM appears in sysfs, and a MAC address can easily be written using `dd`.  Note that accessing the EEPROM is a little bit different on each board.  
 
-After loading the driver, the device can be accessed either directly via `/sys/bus/pci/devices/0000:xx:00.0/` or from the corresponding network interface (`/sys/class/net/eth0/device/`) or miscdev (`/sys/class/misc/mqnic0/device/`).  See the table below for the sysfs paths for each board.  Note that the I2C  bus numbers will vary.  Also note that optical module I2C interfaces are registered as EEPROMs with I2C address 0x50, so ensure you have the correct EEPROM by dumping the contents with `xxd` or a hex editor before programming it. 
+After loading the driver, the device can be accessed either directly (`/sys/bus/pci/devices/0000:xx:00.0/`) or from the corresponding network interface (`/sys/class/net/eth0/device/`) or miscdev (`/sys/class/misc/mqnic0/device/`).  See the table below for the sysfs paths for each board.  Note that the I2C  bus numbers will vary.  Also note that optical module I2C interfaces are registered as EEPROMs with I2C address 0x50, so ensure you have the correct EEPROM by dumping the contents with `xxd` or a hex editor before programming it. 
 
 After determining the sysfs path and picking a MAC address, run a command similar to this one to program the MAC address into the EEPROM:
 
-    echo 02 aa bb 00 00 00 | xxd -r -p - | dd bs=1 count=6 of=/sys/class/net/eth0/device/i2c-4/i2c-7/7-0054/eeprom
+    echo 02 aa bb 00 00 00 | xxd -r -p - | dd bs=1 count=6 of=/sys/class/net/eth0/device/i2c-4/4-0074/channel-2/7-0054/eeprom
 
 After reloading the driver, the interfaces should use the new MAC address:
 
