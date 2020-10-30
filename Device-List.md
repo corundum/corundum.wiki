@@ -28,33 +28,36 @@ Notes:
 
 This table contains a summary of the design variants in the repository and some of the important parameters.  
 
-| Board        | Design     | Config | RXQ | TXQ | MTU | MAC  |
-|--------------|------------|--------|-----|-----|-----|------|
-| ADM-PCIE-9V3 | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
-| ADM-PCIE-9V3 | mqnic      | 2x1    | 256 |  8K |  2K |  25G |
-| ADM-PCIE-9V3 | mqnic      | 2x1    | 256 |  8K | 16K | 100G |
-| ADM-PCIE-9V3 | mqnic_tdma | 2x1    | 256 | 256 |  2K |  10G |
-| ExaNIC X10   | mqnic      | 2x1    | 256 |  1K |  2K |  10G |
-| ExaNIC X10   | mqnic_tdma | 2x1    | 256 | 256 |  2K |  10G |
-| ExaNIC X25   | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
-| fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
-| fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  2K |  25G |
-| fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  2K | 100G |
-| NetFPGA SUME | mqnic      | 2x1    | 256 | 512 |  2K |  10G |
-| Alveo U50    | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
-| Alveo U50    | mqnic      | 2x1    | 256 |  8K |  2K | 100G |
-| Alveo U200   | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
-| Alveo U200   | mqnic      | 2x1    | 256 |  8K |  2K | 100G |
-| Alveo U250   | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
-| Alveo U250   | mqnic      | 2x1    | 256 |  8K |  2K | 100G |
-| Alveo U280   | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
-| Alveo U280   | mqnic      | 2x1    | 256 |  8K |  2K | 100G |
-| VCU108       | mqnic      | 1x1    | 256 |  2K |  2K |  10G |
-| VCU108       | mqnic_tdma | 1x1    | 256 | 256 |  2K |  10G |
-| VCU118       | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
-| VCU118       | mqnic      | 2x1    | 256 |  8K |  2K | 100G |
-| VCU118       | mqnic_tdma | 2x1    | 256 | 256 |  2K |  10G |
-| VCU1525      | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
-| VCU1525      | mqnic      | 2x1    | 256 |  8K |  2K | 100G |
-| ZCU106       | mqnic      | 2x1    | 256 |  8K |  2K |  10G |
+| Board        | Design     | Config | RXQ | TXQ | MTU | MAC  | PTP   |
+|--------------|------------|--------|-----|-----|-----|------|-------|
+| ADM-PCIE-9V3 | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+| ADM-PCIE-9V3 | mqnic      | 2x1    | 256 |  8K |  2K |  25G | N (1) |
+| ADM-PCIE-9V3 | mqnic      | 2x1    | 256 |  8K | 16K | 100G | N (1) |
+| ADM-PCIE-9V3 | mqnic_tdma | 2x1    | 256 | 256 |  2K |  10G | Y     |
+| ExaNIC X10   | mqnic      | 2x1    | 256 |  1K |  2K |  10G | Y     |
+| ExaNIC X10   | mqnic_tdma | 2x1    | 256 | 256 |  2K |  10G | Y     |
+| ExaNIC X25   | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+| fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+| fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  2K |  25G | N (1) |
+| fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K | 16K | 100G | N (1) |
+| NetFPGA SUME | mqnic      | 2x1    | 256 | 512 |  2K |  10G | Y     |
+| Alveo U50    | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+| Alveo U50    | mqnic      | 2x1    | 256 |  8K | 16K | 100G | N (1) |
+| Alveo U200   | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+| Alveo U200   | mqnic      | 2x1    | 256 |  8K | 16K | 100G | N (1) |
+| Alveo U250   | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+| Alveo U250   | mqnic      | 2x1    | 256 |  8K | 16K | 100G | N (1) |
+| Alveo U280   | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+| Alveo U280   | mqnic      | 2x1    | 256 |  8K | 16K | 100G | N (1) |
+| VCU108       | mqnic      | 1x1    | 256 |  2K |  2K |  10G | Y     |
+| VCU108       | mqnic_tdma | 1x1    | 256 | 256 |  2K |  10G | Y     |
+| VCU118       | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+| VCU118       | mqnic      | 2x1    | 256 |  8K | 16K | 100G | N (1) |
+| VCU118       | mqnic_tdma | 2x1    | 256 | 256 |  2K |  10G | Y     |
+| VCU1525      | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+| VCU1525      | mqnic      | 2x1    | 256 |  8K | 16K | 100G | N (1) |
+| ZCU106       | mqnic      | 2x1    | 256 |  8K |  2K |  10G | Y     |
+
+Notes:
+1. PTP CDC module does not currently close timing at required clock frequency
 
