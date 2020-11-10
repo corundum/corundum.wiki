@@ -21,9 +21,8 @@ In other words, one 64-bit pointer into host memory, one 32-bit length, one 16 b
 
 Current scatter/gather support in Corundum is a relatively simple "hack" on top of this; the current implementation adds a per-queue block size setting, which results in handling descriptors in blocks of 1, 2, 4, or 8 of these 16 byte blocks.  This simple scheme with fixed-size descriptors means that the queue management logic can keep track of all of the descriptors in all of the queues without having to actually look at any of the descriptors.  The disadvantage is that is that it is inflexible and wasteful in a couple of different ways:
 
-1. All of the descriptors are read individually, which results in inefficient use of the PCIe link due to TLP overheads associated with each descriptor read, especially for small block sizes
-2. Complete blocks are always transferred, even if not all of the pointers are required, which makes scatter/gather less efficient, especially when handling small packets in a high-MTU configuration
-3. Inside the FPGA, each 16-byte segment is transferred in a separate clock cycle, which limits the packet rate for larger block sizes, resulting in a trade-off in transfer efficiency between large packets and small packets.
+1. All of the descriptors are read individually, which results in inefficient use of the PCIe link due to TLP overheads associated with each descriptor read, especially for small block sizes.
+2. Complete blocks are always transferred, even if not all of the pointers are required, which makes scatter/gather less efficient, especially when handling small packets in a high-MTU configuration. Inside the FPGA, each 16-byte segment is transferred in a separate clock cycle, which limits the packet rate for larger block sizes, resulting in a trade-off in transfer efficiency between large packets and small packets.
 
 ## Variable-length descriptors
 
