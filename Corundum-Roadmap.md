@@ -1,4 +1,4 @@
-Corundum (https://github.com/corundum/corundum) is a high-performance, open-source, FPGA-based NIC.  The intent of the project is to provide a high-performance reference NIC design that can be used as a foundation for various aspects of networking research.  
+[Corundum](https://github.com/corundum/corundum) is a high-performance, open-source, FPGA-based NIC.  The intent of the project is to provide a high-performance reference NIC design that can be used as a foundation for various aspects of networking research.  
 
 This roadmap projects the development of Corundum through 2021.  Features in the roadmap are broken down into four general categories: core hardware features, core software features, device support, and management features.  Features are also classified as short term (6 months), medium term (1 year), or longer term (>1 year).  
 
@@ -6,7 +6,7 @@ This roadmap is presented in two parts.  The first part describes the short term
 
 ## Contributing to Corundum
 
-We’re putting out a call for contributors!  There is a lot to implement in Corundum; if you have experience working with FPGAs, linux kernel drivers, and/or DPDK and are interesting in getting involved, hop on the mailing list: https://groups.google.com/d/forum/corundum-nic
+We’re putting out a call for contributors!  There is a lot to implement in Corundum; if you have experience working with FPGAs, linux kernel drivers, and/or DPDK and are interesting in getting involved, hop on the [mailing list](https://groups.google.com/d/forum/corundum-nic).
 
 ## 1. Core hardware features
 
