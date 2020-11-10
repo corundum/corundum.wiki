@@ -19,7 +19,11 @@ Currently, the descriptor format used by corundum is very simple:
 
 In other words, one 64-bit pointer into host memory, one 32-bit length, one 16 bit field for the transmit checksum offload, and 16 bits currently not used; 16 bytes in total, with all fields aligned in host memory.
 
-Current scatter/gather support in Corundum is a relatively simple "hack" on top of this; the current implementation adds a per-queue block size setting, which results in handling descriptors in blocks of 1, 2, 4, or 8 of these 16 byte blocks.  This simple scheme with fixed-size descriptors means that the queue management logic can keep track of all of the descriptors in all of the queues without having to actually look at any of the descriptors.  The disadvantage is that is that it is inflexible and wasteful in a couple of different ways - first, all of the descriptors are read individually, which results in inefficient use of the PCIe link due to TLP overheads associated with each descriptor read, especially for small block sizes.  Additionally, complete blocks are always transferred, even if not all of the pointers are required, which makes scatter/gather less efficient, especially when handling small packets in a high-MTU configuration.  Inside the FPGA, each 16-byte segment is transferred in a separate clock cycle, which limits the packet rate for larger block sizes, resulting in a trade-off in transfer efficiency between large packets and small packets.
+Current scatter/gather support in Corundum is a relatively simple "hack" on top of this; the current implementation adds a per-queue block size setting, which results in handling descriptors in blocks of 1, 2, 4, or 8 of these 16 byte blocks.  This simple scheme with fixed-size descriptors means that the queue management logic can keep track of all of the descriptors in all of the queues without having to actually look at any of the descriptors.  The disadvantage is that is that it is inflexible and wasteful in a couple of different ways:
+
+1. All of the descriptors are read individually, which results in inefficient use of the PCIe link due to TLP overheads associated with each descriptor read, especially for small block sizes
+2. Complete blocks are always transferred, even if not all of the pointers are required, which makes scatter/gather less efficient, especially when handling small packets in a high-MTU configuration
+3. Inside the FPGA, each 16-byte segment is transferred in a separate clock cycle, which limits the packet rate for larger block sizes, resulting in a trade-off in transfer efficiency between large packets and small packets.
 
 ## Variable-length descriptors
 
@@ -148,7 +152,9 @@ Is there any reason to keep a 32 bit length field in the data segments?  I'm lea
 
 For data-only or very simple offloads (i.e. receive path, transmit IP checksum) using data segments directly can be sufficient, but for more complex offloads some sort of standardized descriptor header may be useful.  What fields would make sense to include in this header?  It is certainly possible to add additional segments attached to the standard header or to develop new descriptor headers for supporting different protocols or offload features.  
 
-## Existing driver descriptor formats for reference
+## Existing driver descriptor formats
+
+Here are the descriptor formats for the mlx4, mlx5, and ixgbe drivers, for reference purposes.
 
 ### mlx4
 
