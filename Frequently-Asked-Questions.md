@@ -20,6 +20,17 @@ Things to check, in no particular order:
 * Serdes site locations---make sure you're using the correct pins.
 * Serdes reference clock configuration---make sure the reference clock matches the serdes configuration, on some boards the reference clock needs to be configured in some way before use.
 
+## Ping and iperf don't work!
+
+Things to check, in no particular order:
+
+* Check that the interface is up (`ip link set dev <interface> up`)
+* Check that the interface has an IP address assigned (`ip addr`, `ip -c a`, `ip -c -br`, to check, `ip addr add 192.168.1.1/24 dev <interface>` to set)
+* The corundum driver does not currently report the link status to the OS, so check for a link light (not all design variants implement this) and check the link partner for the link status (`ip link`, NO-CARRIER means the link is down at the PHY layer)
+* Try hot resetting the card with the link partner connected (clear up possible RX DFE problem)
+* Check tcpdump for inbound traffic on both ends of the link `tcpdump -i <interface> -Q in` to see what is actually traversing the link.  If the TX direction works but the RX direction does not, there is a high probability it is a transceiver DFE issue that may be fixable with a hot reset.
+* Check with `mqnic-dump` to see if there is anything stuck in transmit queues, transmit or receive completion queues, or event queues.
+
 ## The design can send, but not receive
 
 There appears to be an issue with DFE on the GTH/GTY instances on UltraScale series parts where the equalizer can get stuck in a bad state if there is no valid input signal for some time.  When this happens, the channel RX PMA needs to be reset while a valid signal is present.  Currently, the only way to do this is to issue a PCIe hot reset.  Eventually, there will be a better solution for this.  The GTY instances on UltraScale+ don't exhibit the same problem, or at least not to the same extent.  This issue can also be triggered if a 10G design is connected to a 25G or 100G NIC that first attempts a lane rate of 25 Gbps before falling back to 10 Gbps.  Forcing the link into 10G mode or using a 10G or 40G NIC instead of a 100G NIC can help alleviate this issue.
