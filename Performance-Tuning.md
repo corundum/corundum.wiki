@@ -4,7 +4,7 @@ First, it's always a good idea to test with a commercial 100G NIC as a sanity ch
 
 Second, check the PCIe configuration with lspci.  You'll want to make sure that the card is actually running with the full PCIe bandwidth.  Some x16 PCIe slots don't have all of the lanes physically wired, and in many cases lanes can be switched between slots depending on which slots are used - for example, two slots may share 16 lanes, if the second slot is empty, the first slot will use all 16 lanes, but if the second slot has a card installed, both slots will run with 8 lanes.
 
-This is what Corundum should look like in lspci in a gen 3 x16 configuration:
+This is what lspci reports for Corundum in a gen 3 x16 configuration in a machine with an AMD EPYC 7302P CPU:
 
     $ sudo lspci -d 1234:1001 -vvv
     01:00.0 Ethernet controller: Device 1234:1001
@@ -63,10 +63,10 @@ This is what Corundum should look like in lspci in a gen 3 x16 configuration:
 		    LaneErrStat: 0
 	    Kernel driver in use: mqnic
 
-Note that lspci reports `LnkSta: Speed 8GT/s (ok), Width x16 (ok)`, indicating that the link is running at the max supported speed and max supported link width.  If one of those is reported as `(degraded)`, then further investigation is required.  It also reports `MSI: Enable+ Count=32/32`, indicating that all 32 MSI channels are active.  Some motherboards do not fully implement MSI and limit devices to a single channel.  Eventually, Corundum will migrate to MSI-X to mitigate this issue, as well as support more interrupt channels.
+Note that lspci reports `LnkSta: Speed 8GT/s (ok), Width x16 (ok)`, indicating that the link is running at the max supported speed and max supported link width.  If one of those is reported as `(degraded)`, then further investigation is required.  It also reports `MSI: Enable+ Count=32/32`, indicating that all 32 MSI channels are active.  Some motherboards do not fully implement MSI and limit devices to a single channel.  Eventually, Corundum will migrate to MSI-X to mitigate this issue, as well as support more interrupt channels.  Also note that iperf reports `MaxPayload 512 bytes` - this is the largest that I have seen so far (on AMD EPYC), most modern systems report 256 bytes.  Obviously, the larger, the better in terms of PCIe overhead.
 
 Any processes that access the NIC should be pinned to the NIC's NUMA node.  The NUMA node is shown both in the lspci output (`NUMA node: 3`) and it can be read from sysfs (`/sys/class/net/<dev>/device/numa_node`).  Use `numactl -N <node> <command>` to run programs on that NUMA node.  For example, `numactl -N 3 iperf3 -s`.  If you're testing with `iperf`, you'll want to run both the client and the server on the correct NUMA node.
 
 It's also advisable to go into BIOS setup and disable any power-management features to get the system into its highest-performance state.
 
-Notes on the performance evaluation for the FCCM paper: the servers used are Dell R540 machines with dual Intel Xeon 6138 CPUs and all memory channels populated.  The machines have two NUMA nodes, so only one CPU is used for performance evaluation to prevent traffic from traversing the UPI link (can use Intel PCM to confirm use of the correct NUMA node).  On these machines, a single iperf process would run at 20-30 Gbps with 1500 byte MTU, or 40-50 Gbps with 9000 byte MTU.  The Corundum design for those tests was configured with 8192 TX queues and 256 RX queues.
+Notes on the performance evaluation for the FCCM paper: the servers used are Dell R540 machines with dual Intel Xeon 6138 CPUs and all memory channels populated (iperf reports `MaxPayload 256 bytes`).  The machines have two NUMA nodes, so only one CPU is used for performance evaluation to prevent traffic from traversing the UPI link (can use Intel PCM to confirm use of the correct NUMA node).  On these machines, a single iperf process would run at 20-30 Gbps with 1500 byte MTU, or 40-50 Gbps with 9000 byte MTU.  The Corundum design for those tests was configured with 8192 TX queues and 256 RX queues.
