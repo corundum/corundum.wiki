@@ -6,3 +6,4 @@ The [[device list]] has some details about all of the currently-supported hardwa
 
 If you want to port Corundum to a new board, take a look at the [[porting guide]].  
 
+Also, be sure to take a look at [[Corundum in the Wild]] to see how other people are using Corundum.
