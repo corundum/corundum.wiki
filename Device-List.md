@@ -7,10 +7,10 @@ This is a summary of the various devices supported by Corundum, including suppor
 | Exablaze     | ExaNIC X25   | XCKU3P   | Gen 3 x8  | 2x SFP28   | N (3)   | Y       | Y         |
 | Silicom      | fb2CG@KU15P  | XCKU15P  | Gen 3 x16 | 2x QSFP28  | Y       | N (6)   | Y         |
 | Digilent     | NetFPGA SUME | XC7V690T | Gen 3 x8  | 4x SFP+    | Y       | N (7)   | N (8)     |
-| Xilinx       | Alveo U50    | XCU50    | Gen 3 x16 | 1x QSFP28  | N (4)   | N (6)   | Y         |
-| Xilinx       | Alveo U200   | XCU200   | Gen 3 x16 | 2x QSFP28  | Y       | Y (5,6) | Y         |
-| Xilinx       | Alveo U250   | XCU250   | Gen 3 x16 | 2x QSFP28  | Y       | Y (5,6) | Y         |
-| Xilinx       | Alveo U280   | XCU280   | Gen 3 x16 | 2x QSFP28  | N (4)   | N (6)   | Y         |
+| Xilinx       | Alveo U50    | XCU50    | Gen 3 x16 | 1x QSFP28  | N (4)   | Y       | Y         |
+| Xilinx       | Alveo U200   | XCU200   | Gen 3 x16 | 2x QSFP28  | Y       | Y       | Y         |
+| Xilinx       | Alveo U250   | XCU250   | Gen 3 x16 | 2x QSFP28  | Y       | Y       | Y         |
+| Xilinx       | Alveo U280   | XCU280   | Gen 3 x16 | 2x QSFP28  | N (4)   | Y       | Y         |
 | Xilinx       | VCU108       | XCVU095  | Gen 3 x8  | 1x QSFP28  | Y       | Y (5)   | Y         |
 | Xilinx       | VCU118       | XCVU9P   | Gen 3 x16 | 2x QSFP28  | Y       | Y (5)   | Y         |
 | Xilinx       | VCU1525      | XCVU9P   | Gen 3 x16 | 2x QSFP28  | Y       | Y (5)   | Y         |
@@ -20,7 +20,7 @@ Notes:
 1. I2C access to optical modules
 2. Persistent MAC address storage
 3. Supported in hardware, driver support in progress
-4. Requires support in BMC firmware
+4. Limited read/write access via BMC pending driver support, full read/write access requires support in BMC firmware
 5. Can read MAC from I2C EEPROM, but EEPROM is blank from factory
 6. MAC available from BMC, but accessing BMC is not yet implemented
 7. No on-board EEPROM
