@@ -13,7 +13,8 @@ The driver prints out many of the address space parameters during probe, for exa
     mqnic 0000:01:00.0: IF count: 2
     mqnic 0000:01:00.0: IF stride: 0x00800000
     mqnic 0000:01:00.0: IF CSR offset: 0x00040000
-    mqnic 0000:01:00.0: Failed to read MAC from EEPROM; no EEPROM I2C client registered
+    mqnic 0000:01:00.0: Resetting Alveo CMS
+    mqnic 0000:01:00.0: Read 2 MACs from Alveo BMC
     mqnic 0000:01:00.0: registered PHC (index 6)
     mqnic 0000:01:00.0: Creating interface 0
     mqnic 0000:01:00.0: IF ID: 0x00000000
@@ -31,9 +32,7 @@ The driver prints out many of the address space parameters during probe, for exa
     mqnic 0000:01:00.0: Port count: 1
     mqnic 0000:01:00.0: Port offset: 0x00400000
     mqnic 0000:01:00.0: Port stride: 0x00100000
-    mqnic 0000:01:00.0: Bad MAC in EEPROM; using random MAC
     mqnic 0000:01:00.0: Max desc block size: 8
-    mqnic 0000:81:00.0: mqnic_start_port on port 1
     mqnic 0000:01:00.0: Port ID: 0x00000000
     mqnic 0000:01:00.0: Port features: 0x00000701
     mqnic 0000:01:00.0: Port MTU: 16384
@@ -57,7 +56,6 @@ The driver prints out many of the address space parameters during probe, for exa
     mqnic 0000:01:00.0: Port count: 1
     mqnic 0000:01:00.0: Port offset: 0x00400000
     mqnic 0000:01:00.0: Port stride: 0x00100000
-    mqnic 0000:01:00.0: Bad MAC in EEPROM; using random MAC
     mqnic 0000:01:00.0: Max desc block size: 8
     mqnic 0000:01:00.0: mqnic_start_port on port 0
     mqnic 0000:01:00.0: Port ID: 0x00000000
