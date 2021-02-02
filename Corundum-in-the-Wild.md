@@ -8,7 +8,7 @@ Authors: Hejing Li, Jialin Li, Keon Jang, Antoine Kaufmann
 
 Links: [arXiv](https://arxiv.org/abs/2012.14219), [PDF (arXiv)](https://arxiv.org/abs/2012.14219.pdf)
 
-Used Corundum as a reference NIC for their SimBricks simulation framework, building both a C++ model as well as running the core logic in verilator in connection with both virtual machines and cycle-accurate CPU simulation.
+Used Corundum as a reference NIC for their SimBricks simulation framework, building both a C++ model as well as running the core logic in verilator in connection with both virtual machines (QEMU) and cycle-accurate CPU simulation (gem5).
 
 
 ## Isolation mechanisms for packet-processing pipelines
