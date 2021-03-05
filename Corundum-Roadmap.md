@@ -78,7 +78,9 @@ Status: Working on most boards that have EEPROMs, needs work for BMC interface o
 
 Persistent MAC addresses are very convenient when deploying at scale.  When possible, the driver should be able to read a MAC address or set of MAC addresses from all target boards.  Currently implemented for most supported boards, but also needs some work.  Only I2C EEPROM support is currently implemented. Boards that expose this information via other means require additional work.  
 
-Updated on 2/1/20201: Alveo BMC now supported for persistent MAC addresses.
+Updated on 2/1/2021: Alveo BMC now supported for persistent MAC addresses.
+
+Updated on 3/4/2021: Silicom Gecko BMC now supported for persistent MAC addresses.
 
 ### 3.3. In-band firmware updates
 
