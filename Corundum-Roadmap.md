@@ -109,3 +109,15 @@ For the highest possible performance and flexibility, a userspace driver and/or 
 ### 4.4. Switchable 10G/25G interfaces (management feature)
 
 Convert all 25G designs to 10G/25G switchable designs.  Enables mixing and matching 10G and 25G interfaces. Requires support for transceiver resets and reworking of the transceiver clocking and reset infrastructure, as well as driver support.
+
+### 4.5 XDP (core hardware/software feature)
+
+Support XDP in the device driver.  Most likely will require some additional hardware as well, particularly some form of flow steering.
+
+### 4.6 Descriptor-inline data (core hardware feature)
+
+Support packet payload data inlined in descriptors, either whole packets or packet headers.  Important for LSO and for efficient handling of small packets.  Requires support for variable-length descriptors.
+
+### 4.7 Large send offload (core hardware feature)
+
+Add support to descriptor handling logic for LSO.  Requires support for variable-length descriptors and descriptor-inline data.
