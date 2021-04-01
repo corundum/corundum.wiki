@@ -5,7 +5,7 @@ This is a summary of the various devices supported by Corundum, including suppor
 | Alpha Data   | ADM-PCIE-9V3 | XCVU3P   | Gen 3 x16 | 2x QSFP28  | N (3)   | Y (5)   | Y         |
 | Exablaze     | ExaNIC X10   | XCKU035  | Gen 3 x8  | 2x SFP+    | N (3)   | Y       | Y         |
 | Exablaze     | ExaNIC X25   | XCKU3P   | Gen 3 x8  | 2x SFP28   | N (3)   | Y       | Y         |
-| Silicom      | fb2CG@KU15P  | XCKU15P  | Gen 3 x16 | 2x QSFP28  | Y       | N (6)   | Y         |
+| Silicom      | fb2CG@KU15P  | XCKU15P  | Gen 3 x16 | 2x QSFP28  | Y       | Y       | Y         |
 | Digilent     | NetFPGA SUME | XC7V690T | Gen 3 x8  | 4x SFP+    | Y       | N (7)   | N (8)     |
 | Xilinx       | Alveo U50    | XCU50    | Gen 3 x16 | 1x QSFP28  | N (4)   | Y       | Y         |
 | Xilinx       | Alveo U200   | XCU200   | Gen 3 x16 | 2x QSFP28  | Y       | Y       | Y         |
