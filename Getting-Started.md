@@ -1,6 +1,6 @@
 # Setting up the FPGA development environment
 
-Corundum currently uses [Icarus Verilog](http://iverilog.icarus.com/) and [cocotb](https://github.com/cocotb/cocotb) for simulation.  Linux is the recommended operating system for a development environment due to the use of symlinks (which can cause problems on Windows).  The required system packages are:
+Corundum currently uses [Icarus Verilog](http://iverilog.icarus.com/) and [cocotb](https://github.com/cocotb/cocotb) for simulation.  Linux is the recommended operating system for a development environment due to the use of symlinks (which can cause problems on Windows), however WSL may also work well.  The required system packages are:
 
 * Python 3 (`python` or `python3`, depending on distribution)
 * Icarus Verilog (`iverilog`)
