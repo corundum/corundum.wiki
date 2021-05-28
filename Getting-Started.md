@@ -1,3 +1,205 @@
+# Setting up the FPGA development environment
+
+Corundum currently uses [Icarus Verilog](http://iverilog.icarus.com/) and [cocotb](https://github.com/cocotb/cocotb) for simulation.  Linux is the recommended operating system for a development environment due to the use of symlinks (which can cause problems on Windows).  The required system packages are:
+
+* Python 3 (`python` or `python3`, depending on distribution)
+* Icarus Verilog (`iverilog`)
+* GTKWave (`gtkwave`)
+
+The required python packages are:
+
+* `cocotb`
+* `cocotb-bus`
+* `cocotb-test`
+* `cocotbext-axi`
+* `cocotbext-eth`
+* `cocotbext-pcie`
+* `pytest`
+
+Recommended additional python packages:
+
+* `tox` (to run pytest inside a python virtual environment)
+* `pytest-xdist` (to run tests in parallel with `pytest -n auto`)
+* `pytest-sugar` (makes pytest output a bit nicer)
+
+It is recommended to install the required system packages via the system package manager (`apt`, `yum`, `pacman`, etc.) and then install the required Python packages as user packages via `pip` (or `pip3`, depending on distribution).
+
+Once the packages are installed, you should be able to run the tests.  There are several ways to do this.
+
+First, all tests can be run by runing `tox` in the repo root.  In this case, tox will set up a python virtual environment and install all python dependencies inside the virtual environment.
+
+    $ cd /path/to/corundum/
+    $ tox
+    py39 installed: apipkg==1.5,attrs==21.2.0,cocotb==1.5.2,cocotb-bus==0.1.1,cocotb-test==0.2.0,cocotbext-axi==0.1.12,cocotbext-  eth==0.1.14,cocotbext-pcie==0.1.10,execnet==1.8.0,iniconfig==1.1.1,packaging==20.9,pluggy==0.13.1,py==1.10.0,pyparsing==2.4.7,pytest==6.2.4,pytest-forked==1.3.0,pytest-split==0.1.5,pytest-xdist==2.2.1,scapy==2.4.5,toml==0.10.2
+    py39 run-test-pre: PYTHONHASHSEED='438068548'
+    py39 run-test: commands[0] | pytest -n auto
+    ============================= test session starts ==============================
+    platform linux -- Python 3.9.2, pytest-6.2.4, py-1.10.0, pluggy-0.13.1
+    cachedir: .tox/py39/.pytest_cache
+    rootdir: /path/to/corundum, configfile: tox.ini, testpaths: fpga/common/tb, fpga/mqnic, fpga/mqnic_tdma
+    plugins: xdist-2.2.1, forked-1.3.0, cocotb-test-0.2.0, split-0.1.5
+    gw0 [38] / gw1 [38] / gw2 [38] / gw3 [38] / gw4 [38] / gw5 [38] / gw6 [38] / gw7 [38] / gw8 [38] / gw9 [38] / gw10 [38] / gw11 [38] / gw12 [38] / gw13 [38] / gw14 [38] / gw15 [38] / gw16 [38] / gw17 [38] / gw18 [38] / gw19 [38] / gw20 [38] / gw21 [38] / gw22 [38] / gw23 [38] / gw24 [38] / gw25 [38] / gw26 [38] / gw27 [38] / gw28 [38] / gw29 [38] / gw30 [38] / gw31 [38] / gw32 [38] / gw33 [38] / gw34 [38] / gw35 [38] / gw36 [38] / gw37 [38] / gw38 [38] / gw39 [38] / gw40 [38] / gw41 [38] / gw42 [38] / gw43 [38] / gw44 [38] / gw45 [38] / gw46 [38] / gw47 [38] / gw48 [38] / gw49 [38] / gw50 [38] / gw51 [38] / gw52 [38] / gw53 [38] / gw54 [38] / gw55 [38] / gw56 [38] / gw57 [38] / gw58 [38] / gw59 [38] / gw60 [38] gw0 [38] / gw1 [38] / gw2 [38] / gw3 [38] / gw4 [38] / gw5 [38] / gw6 [38] / gw7 [38] / gw8 [38] / gw9 [38] / gw10 [38] / gw11 [38] / gw12 [38] / gw13 [38] / gw14 [38] / gw15 [38] / gw16 [38] / gw17 [38] / gw18 [38] / gw19 [38] / gw20 [38] / gw21 [38] / gw22 [38] / gw23 [38] / gw24 [38] / gw25 [38] / gw26 [38] / gw27 [38] / gw28 [38] / gw29 [38] / gw30 [38] / gw31 [38] / gw32 [38] / gw33 [38] / gw34 [38] / gw35 [38] / gw36 [38] / gw37 [38] / gw38 [38] / gw39 [38] / gw40 [38] / gw41 [38] / gw42 [38] / gw43 [38] / gw44 [38] / gw45 [38] / gw46 [38] / gw47 [38] / gw48 [38] / gw49 [38] / gw50 [38] / gw51 [38] / gw52 [38] / gw53 [38] / gw54 [38] / gw55 [38] / gw56 [38] / gw57 [38] / gw58 [38] / gw59 [38] / gw60 [38] / gw61 [38] / gw62 [38] / gw63 [38]
+    ......................................                                   [100%]
+    ======================== 38 passed in 792.90s (0:13:12) ========================
+    ___________________________________ summary ____________________________________
+      py39: commands succeeded
+      congratulations :)
+
+Second, all tests can be run by running `pytest` in the repo root.
+
+    $ cd /path/to/corundum/
+    $ pytest -n auto
+    Test session starts (platform: linux, Python 3.9.2, pytest 6.2.2, pytest-sugar 0.9.4)
+    rootdir: /path/to/corundum, configfile: tox.ini, testpaths: fpga/common/tb, fpga/mqnic, fpga/mqnic_tdma
+    plugins: parallel-0.1.0, cocotb-test-0.2.0, split-0.1.6.dev1+g97d96c2, sugar-0.9.4, xdist-2.2.1, forked-1.3.0, metadata-1.11.0, html-3.1.1, flake8-1.0.7, cov-2.11.1
+    gw0 [38] / gw1 [38] / gw2 [38] / gw3 [38] / gw4 [38] / gw5 [38] / gw6 [38] / gw7 [38] / gw8 [38] / gw9 [38] / gw10 [38] / gw11 [38] / gw12 [38] / gw13 [38] / gw14 [38] / gw15 [38] / gw16 [38] / gw17 [38] / gw18 [38] / gw19 [38] / gw20 [38] / gw21 [38] / gw22 [38] / gw23 [38] / gw24 [38] / gw25 [38] / gw26 [38] / gw27 [38] / gw28 [38] / gw29 [38] / gw30 [38] / gw31 [38] / gw32 [38] / gw33 [38] / gw34 [38] / gw35 [38] / gw36 [38] / gw37 [38] / gw38 [38] / gw39 [38] / gw40 [38] / gw41 [38] / gw42 [38] / gw43 [38] / gw44 [38] / gw45 [38] / gw46 [38] / gw47 [38] / gw48 [38] / gw49 [38] / gw50 [38] / gw51 [38] / gw52 [38] / gw53 [38] / gw54 [38] / gw55 [38] / gw56 [38] / gw57 [38] / gw58 [38] / gw59 [38] / gw60 [38] gw0 [38] / gw1 [38] / gw2 [38] / gw3 [38] / gw4 [38] / gw5 [38] / gw6 [38] / gw7 [38] / gw8 [38] / gw9 [38] / gw10 [38] / gw11 [38] / gw12 [38] / gw13 [38] / gw14 [38] / gw15 [38] / gw16 [38] / gw17 [38] / gw18 [38] / gw19 [38] / gw20 [38] / gw21 [38] / gw22 [38] / gw23 [38] / gw24 [38] / gw25 [38] / gw26 [38] / gw27 [38] / gw28 [38] / gw29 [38] / gw30 [38] / gw31 [38] / gw32 [38] / gw33 [38] / gw34 [38] / gw35 [38] / gw36 [38] / gw37 [38] / gw38 [38] / gw39 [38] / gw40 [38] / gw41 [38] / gw42 [38] / gw43 [38] / gw44 [38] / gw45 [38] / gw46 [38] / gw47 [38] / gw48 [38] / gw49 [38] / gw50 [38] / gw51 [38] / gw52 [38] / gw53 [38] / gw54 [38] / gw55 [38] / gw56 [38] / gw57 [38] / gw58 [38] / gw59 [38] / gw60 [38] / gw61 [38] / gw62 [38] / gw63 [38]
+
+     fpga/common/tb/tdma_scheduler/test_tdma_scheduler.py ✓            3% ▍         
+     fpga/common/tb/tdma_ber/test_tdma_ber.py ✓                        5% ▌         
+     fpga/common/tb/queue_manager/test_queue_manager.py ✓              8% ▊         
+     fpga/common/tb/cpl_queue_manager/test_cpl_queue_manager.py ✓     11% █▏        
+     fpga/common/tb/rx_checksum/test_rx_checksum.py ✓✓                18% █▉        
+     fpga/common/tb/rx_hash/test_rx_hash.py ✓✓                        24% ██▍       
+     fpga/common/tb/tdma_ber_ch/test_tdma_ber_ch.py ✓                 21% ██▏       
+     fpga/common/tb/tx_checksum/test_tx_checksum.py ✓✓                29% ██▉       
+     fpga/mqnic/VCU108/fpga_10g/tb/fpga_core/test_fpga_core.py ✓      32% ███▎      
+     fpga/mqnic/ExaNIC_X10/fpga/tb/fpga_core/test_fpga_core.py ✓      34% ███▌      
+     fpga/mqnic/AU50/fpga_100g/tb/fpga_core/test_fpga_core.py ✓       37% ███▊      
+
+    ######## SNIP ########
+
+     fpga/mqnic/fb2CG/fpga_25g/tb/fpga_core/test_fpga_core.py ✓       92% █████████▎
+     ...ic/ADM_PCIE_9V3/fpga_25g/tb/fpga_core/test_fpga_core.py ✓     95% █████████▌
+     ...nic_tdma/VCU118/fpga_10g/tb/fpga_core/test_fpga_core.py ✓     97% █████████▊
+     ...ma/ADM_PCIE_9V3/fpga_10g/tb/fpga_core/test_fpga_core.py ✓    100% ██████████
+    
+    Results (797.62s):
+          38 passed
+
+Third, groups of tests can be run by running `pytest` in a subdirectory.
+
+    $ cd /path/to/corundum/fpga/common/tb/rx_hash
+    $ pytest -n 4
+    Test session starts (platform: linux, Python 3.9.2, pytest 6.2.2, pytest-sugar 0.9.4)
+    rootdir: /path/to/corundum, configfile: tox.ini
+    plugins: parallel-0.1.0, cocotb-test-0.2.0, split-0.1.6.dev1+g97d96c2, sugar-0.9.4, xdist-2.2.1, forked-1.3.0, metadata-1.11.0, html-3.1.1, flake8-1.0.7, cov-2.11.1
+    gw0 [2] / gw1 [2] / gw2 [2] / gw3 [2]
+    
+     fpga/common/tb/rx_hash/test_rx_hash.py ✓✓                       100% ██████████
+    
+    Results (27.68s):
+           2 passed
+
+Finally, individual tests can be run by runing `make`.  This method provides the capability of overriding parameters and enabling waveform dumps in FST format that are viewable in gtkwave.
+
+    $ cd /path/to/corundum/fpga/common/tb/rx_hash
+    $ make WAVES=1
+    make results.xml
+    make[1]: Entering directory '/path/to/corundum/fpga/common/tb/rx_hash'
+    /usr/bin/iverilog -o sim_build/sim.vvp -D COCOTB_SIM=1 -s rx_hash -P rx_hash.DATA_WIDTH=64 -P rx_hash.KEEP_WIDTH=8 -s iverilog_dump -f sim_build/cmds.f -g2012   ../../rtl/rx_hash.v iverilog_dump.v
+    MODULE=test_rx_hash TESTCASE= TOPLEVEL=rx_hash TOPLEVEL_LANG=verilog \
+            /usr/bin/vvp -M /home/alex/.local/lib/python3.9/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/sim.vvp -fst
+         -.--ns INFO     cocotb.gpi                         ..mbed/gpi_embed.cpp:76   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+         -.--ns INFO     cocotb.gpi                         ../gpi/GpiCommon.cpp:99   in gpi_print_registered_impl       VPI registered
+         -.--ns INFO     cocotb.gpi                         ..mbed/gpi_embed.cpp:247  in _embed_sim_init                 Python interpreter initialized and cocotb loaded!
+         0.00ns INFO     cocotb                                      __init__.py:247  in _initialise_testbench_          Running on Icarus Verilog version 11.0 (stable)
+         0.00ns INFO     cocotb                                      __init__.py:253  in _initialise_testbench_          Running tests with cocotb v1.6.0.dev0 from /home/alex/.local/lib/python3.9/site-packages/cocotb
+         0.00ns INFO     cocotb                                      __init__.py:274  in _initialise_testbench_          Seeding Python random module with 1622183492
+         0.00ns INFO     cocotb.regression                         regression.py:127  in __init__                        Found test test_rx_hash.run_test_001
+         0.00ns INFO     cocotb.regression                         regression.py:127  in __init__                        Found test test_rx_hash.run_test_002
+         0.00ns INFO     cocotb.regression                         regression.py:127  in __init__                        Found test test_rx_hash.run_test_003
+         0.00ns INFO     cocotb.regression                         regression.py:127  in __init__                        Found test test_rx_hash.run_test_004
+         0.00ns INFO     cocotb.regression                         regression.py:127  in __init__                        Found test test_rx_hash.run_test_005
+         0.00ns INFO     cocotb.regression                         regression.py:127  in __init__                        Found test test_rx_hash.run_test_006
+         0.00ns INFO     cocotb.regression                         regression.py:127  in __init__                        Found test test_rx_hash.run_test_007
+         0.00ns INFO     cocotb.regression                         regression.py:127  in __init__                        Found test test_rx_hash.run_test_008
+         0.00ns INFO     cocotb.regression                         regression.py:477  in _start_test                     Running test 1/8: run_test_001
+         0.00ns INFO     ...test.run_test_001.0x7f85f23398e0       decorators.py:312  in _advance                        Starting test: "run_test_001"
+                                                                                                                         Description: Automatically generated test
+                                                                                                                     
+                                                                                                                         	pkt_type: Ether (No docstring supplied)
+                                                                                                                         	payload_lengths: size_list (No docstring supplied)
+                                                                                                                         	payload_data: incrementing_payload (No docstring supplied)
+                                                                                                                         	idle_inserter: None
+                                                                                                                     
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:271  in __init__                        AXI stream source
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:272  in __init__                        cocotbext-axi version 0.1.13
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:273  in __init__                        Copyright (c) 2020 Alex Forencich
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:274  in __init__                        https://github.com/alexforencich/cocotbext-axi
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:319  in __init__                        AXI stream source configuration:
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:320  in __init__                          Byte size: 8 bits
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:321  in __init__                          Data width: 64 bits (8 bytes)
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:323  in __init__                        AXI stream source signals:
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:326  in __init__                          tdata width: 64 bits
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:328  in __init__                          tdest: not present
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:328  in __init__                          tid: not present
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:326  in __init__                          tkeep width: 8 bits
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:326  in __init__                          tlast width: 1 bits
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:328  in __init__                          tready: not present
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:328  in __init__                          tuser: not present
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:326  in __init__                          tvalid width: 1 bits
+         0.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:367  in _handle_reset                   Reset de-asserted
+         0.00ns INFO     cocotb.rx_hash.m_axis                         stream.py:154  in _handle_reset                   Reset de-asserted
+    FST info: dumpfile rx_hash.fst opened for output.
+         4.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:357  in _handle_reset                   Reset asserted
+         4.00ns INFO     cocotb.rx_hash.m_axis                         stream.py:144  in _handle_reset                   Reset asserted
+        12.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:367  in _handle_reset                   Reset de-asserted
+        12.00ns INFO     cocotb.rx_hash.m_axis                         stream.py:154  in _handle_reset                   Reset de-asserted
+        20.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:502  in _run                            TX frame: AxiStreamFrame(tdata=bytearray(b'\xda\xd1\xd2\xd3\xd4\xd5ZQRSTU\x90\x00\x00'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=20000, sim_time_end=None)
+        28.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:502  in _run                            TX frame: AxiStreamFrame(tdata=bytearray(b'\xda\xd1\xd2\xd3\xd4\xd5ZQRSTU\x90\x00\x00\x01'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=28000, sim_time_end=None)
+        36.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:502  in _run                            TX frame: AxiStreamFrame(tdata=bytearray(b'\xda\xd1\xd2\xd3\xd4\xd5ZQRSTU\x90\x00\x00\x01\x02'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=36000, sim_time_end=None)
+        40.00ns INFO     cocotb.tb                               test_rx_hash.py:191  in run_test                        RX hash: 0x00000000 (expected: 0x00000000) type: HashType.0 (expected: HashType.0)
+        48.00ns INFO     cocotb.rx_hash.s_axis                           axis.py:502  in _run                            TX frame: AxiStreamFrame(tdata=bytearray(b'\xda\xd1\xd2\xd3\xd4\xd5ZQRSTU\x90\x00\x00\x01\x02\x03'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=48000, sim_time_end=None)
+        48.00ns INFO     cocotb.tb                               test_rx_hash.py:191  in run_test                        RX hash: 0x00000000 (expected: 0x00000000) type: HashType.0 (expected: HashType.0)
+        56.00ns INFO     cocotb.tb                               test_rx_hash.py:191  in run_test                        RX hash: 0x00000000 (expected: 0x00000000) type: HashType.0 (expected: HashType.0)
+    
+    
+    ################    skip a very large number of lines    ################
+    
+    
+    252908.01ns INFO     cocotb.rx_hash.s_axis                           axis.py:502  in _run                            TX frame: AxiStreamFrame(tdata=bytearray(b'\xda\xd1\xd2\xd3\xd4\xd5ZQRSTU\x08\x00E\x00\x00V\x00\x8c\x00\x00@\x06d\xfc\n\x01\x00\x8c\n\x02\x00\x8c\x00\x8c\x10\x8c\x00\x00\x00\x00\x00\x00\x00\x00P\x02 \x00mo\x00\x00\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"#$%&\'()*+,-'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=252908007, sim_time_end=None)
+    253000.01ns INFO     cocotb.tb                               test_rx_hash.py:191  in run_test                        RX hash: 0x6308c813 (expected: 0x6308c813) type: HashType.TCP|IPV4 (expected: HashType.TCP|IPV4)
+    253008.01ns INFO     cocotb.regression                         regression.py:373  in _score_test                     Test Passed: run_test_008
+    253008.01ns INFO     cocotb.regression                         regression.py:496  in _log_test_summary               Passed 8 tests (0 skipped)
+    253008.01ns INFO     cocotb.regression                         regression.py:569  in _log_test_summary               ***********************************************************************************
+                                                                                                                         ** TEST                       PASS/FAIL  SIM TIME(NS)  REAL TIME(S)  RATIO(NS/S) **
+                                                                                                                         ***********************************************************************************
+                                                                                                                         ** test_rx_hash.run_test_001    PASS        11144.00          1.16      9569.44  **
+                                                                                                                         ** test_rx_hash.run_test_002    PASS        44460.00          3.90     11409.70  **
+                                                                                                                         ** test_rx_hash.run_test_003    PASS        12532.00          1.41      8908.08  **
+                                                                                                                         ** test_rx_hash.run_test_004    PASS        49996.00          4.53     11047.04  **
+                                                                                                                         ** test_rx_hash.run_test_005    PASS        13088.00          1.54      8513.81  **
+                                                                                                                         ** test_rx_hash.run_test_006    PASS        52220.00          4.79     10905.96  **
+                                                                                                                         ** test_rx_hash.run_test_007    PASS        13940.00          9.79      1423.57  **
+                                                                                                                         ** test_rx_hash.run_test_008    PASS        55628.00         16.83      3305.63  **
+                                                                                                                         ***********************************************************************************
+                                                                                                                         
+    253008.01ns INFO     cocotb.regression                         regression.py:586  in _log_sim_summary                *************************************************************************************
+                                                                                                                         **                                 ERRORS : 0                                      **
+                                                                                                                         *************************************************************************************
+                                                                                                                         **                               SIM TIME : 253008.01 NS                           **
+                                                                                                                         **                              REAL TIME : 45.14 S                                **
+                                                                                                                         **                        SIM / REAL TIME : 5604.98 NS/S                           **
+                                                                                                                         *************************************************************************************
+                                                                                                                        
+    253008.01ns INFO     cocotb.regression                         regression.py:268  in tear_down                       Shutting down...
+    make[1]: Leaving directory '/home/alex/UCSD/Projects/corundum-clean-build/fpga/common/tb/rx_hash'
+
+# Setting up the FPGA build environment (Vivado)
+
+Building FPGA configurations for Xilinx devices requires [Vivado](https://www.xilinx.com/products/design-tools/vivado.html).  Linux is the recommended operating system for a build environment due to the use of symlinks (which can cause problems on Windows) and makefiles for build automation.  Additionally, Vivado uses more CPU cores for building on Linux than on Windows.  It is not recommended to run Vivado inside of a virtual machine as Vivado uses a significant amount of RAM during the build process.  Download and install the appropriate version of Vivado.  Make sure to install device support for your target device; support for other devices can be disabled to save disk space.
+
+Licenses may be required, depending on the target device.  A bare install of Vivado without any licenses runs in "WebPACK" mode and has limited device support.  If your target device is on the [WebPACK device list](https://www.xilinx.com/products/design-tools/vivado/vivado-webpack.html#architecture), then no Vivado license is required.  Otherwise, you will need access to a Vivado license to build the design.
+
+Additionally, the 100G MAC IP cores on UltraScale and UltraScale+ require separate licenses.  These licenses are free of charge, and can be generated for [UltraScale](https://www.xilinx.com/products/intellectual-property/cmac.html) and [UltraScale+](https://www.xilinx.com/products/intellectual-property/cmac_usplus.html).  If your target design uses the 100G CMAC IP, then you will need one of these licenses to build the design.
+
+For example: if you want to build a 100G design for an Alveo U50, you will not need a Vivado license as the U50 is a WebPACK target, but you will need to generate a (free-of-charge) license for the CMAC IP for UltraScale+.
+
+Before building a design with Vivado, you'll have to source the appropriate settings file.  For example,
+
+    $ source source /opt/Xilinx/Vivado/2020.2/settings64.sh
+    $ make
+
 # Building the FPGA configuration
 
 Each design contains a set of makefiles for automating the build process.  To use the makefile, simply source the settings file for the required toolchain and then run "make".  Note that the repository makes significant use of symbolic links, so it is highly recommended to build the design under Linux.
