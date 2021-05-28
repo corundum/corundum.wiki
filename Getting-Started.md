@@ -194,7 +194,7 @@ Licenses may be required, depending on the target device.  A bare install of Viv
 
 Additionally, the 100G MAC IP cores on UltraScale and UltraScale+ require separate licenses.  These licenses are free of charge, and can be generated for [UltraScale](https://www.xilinx.com/products/intellectual-property/cmac.html) and [UltraScale+](https://www.xilinx.com/products/intellectual-property/cmac_usplus.html).  If your target design uses the 100G CMAC IP, then you will need one of these licenses to build the design.
 
-For example: if you want to build a 100G design for an Alveo U50, you will not need a Vivado license as the U50 is a WebPACK target, but you will need to generate a (free-of-charge) license for the CMAC IP for UltraScale+.
+For example: if you want to build a 100G design for an Alveo U50, you will not need a Vivado license as the U50 is supported under WebPACK, but you will need to generate a (free-of-charge) license for the CMAC IP for UltraScale+.
 
 Before building a design with Vivado, you'll have to source the appropriate settings file.  For example,
 
