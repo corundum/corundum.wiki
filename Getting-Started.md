@@ -15,6 +15,7 @@ The required python packages are:
 * `cocotbext-eth`
 * `cocotbext-pcie`
 * `pytest`
+* `scapy`
 
 Recommended additional python packages:
 
