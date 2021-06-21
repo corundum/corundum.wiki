@@ -11,12 +11,12 @@ Things to check, in no particular order:
 * Try a hot reset of the card
 * Try an unmodified "known good" design for your board, either corundum or verilog-ethernet
 * Try using a direct attach copper cable to rule out issues with optical transceivers.
-* Try a different link partner---try a NIC instead of a switch, or a different model NIC
+* Try a different link partner---try a NIC instead of a switch, or a different model NIC.
 * txdisable/lpmode/reset pins---only applies if you're using optical transceivers or active optical cables.  If these pins are pulled the wrong way, the lasers in the transceiver will not turn on, and the link will not come up.  (No, I have never wasted an hour waiting for Vivado to do its thing after pulling lpmode the wrong way...on several different boards...)
 * Optical module CDR settings---if you're trying to run a 25G or 100G optical transceiver or active optical cable at 10G or 40G, you may need to disable the module CDRs via I2C by writing 0x00 to MSA register 98 on I2C address 0x50 (CDR control).  (No, I have not wasted several days trying to figure out why the electrical loopback works fine at 10G, but the optical transceiver only works at 25G....)
 * Check settings at link partner---some devices are better about figuring out the proper configuration than others and need to have the correct settings applied manually (e.g. Mellanox NICs are quite good, but most packet switches can be rather bad about this and may only look at the line rate reported in the transceiver EEPROM instead of what's actually going on on the link).  Also check to make sure the link partner doesn't have some sort of disagreement with the cable/transceiver - some devices, usually switches, are very picky about what the EEPROM says about who manufactured the cable.
 * Check FEC settings---in general, 100G devices seem to require the use of RS-FEC, 10G and 25G usually run fine without FEC, but it may need to be manually disabled on the link partner.
-* Serdes configuration---ensure the correct line rate, gearbox settings, etc. are correct.  Some boards also have p/n swapped (e.g. ExaNIC X10/X25), so check tx/rx invert settings.  (Yes, I managed to figure _that_ one out despite not having access to the schematic)
+* Serdes configuration---ensure the correct line rate, gearbox settings, etc. are correct.  Some boards also have p/n swapped (e.g. ExaNIC X10/X25), so check tx/rx invert settings.  (Yes, I managed to figure _that_ one out after some head-scratching despite not having access to the schematic)
 * Serdes site locations---make sure you're using the correct pins.
 * Serdes reference clock configuration---make sure the reference clock matches the serdes configuration, on some boards the reference clock needs to be configured in some way before use.
 
