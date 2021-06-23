@@ -198,7 +198,7 @@ For example: if you want to build a 100G design for an Alveo U50, you will not n
 
 Before building a design with Vivado, you'll have to source the appropriate settings file.  For example,
 
-    $ source source /opt/Xilinx/Vivado/2020.2/settings64.sh
+    $ source /opt/Xilinx/Vivado/2020.2/settings64.sh
     $ make
 
 # Building the FPGA configuration
