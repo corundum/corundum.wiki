@@ -6,7 +6,7 @@ A block diagram of the future architecture of Corundum is shown here:
 
 ## RDMA
 
-Properly implementing RDMA on Corundum in the form of RoCEv2 will require a significant overhaul of the NIC datapath.  Components to handle RoCEv2 packet headers and queue pair state information will need to be implemented.  Changes to the descriptor format will be necessary to include the necessary metadata.  Additionally, new checksum computation modules will be required to compute IP, UDP, and TCP checksums for packets generated on the FPGA, independent of the host network stack.
+Properly implementing RDMA on Corundum in the form of RoCEv2 will require a significant overhaul of the NIC datapath.  Components to handle RoCEv2 packet headers, queue pair state information, and protection domains will all need to be implemented.  Changes to the descriptor format will be necessary to include the necessary metadata.  Additionally, new checksum computation modules will be required to compute IP, UDP, and TCP checksums for packets generated on the FPGA, independent of the host network stack.
 
 The goal is to make the RDMA stack visible to both software on the host as well as application logic on the FPGA, such that both the host and the application logic can issue RDMA operations.  Additionally, the unified DMA address space will enable RDMA operations on buffers located in both host memory and on-card memory.
 
