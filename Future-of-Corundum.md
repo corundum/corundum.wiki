@@ -16,13 +16,13 @@ The RDMA implementation in hardware will be complemented with a software stack. 
 
 ## Variable-length descriptors
 
-The current fixed-size descriptor format used by Corundum is compact, but limited.  RDMA support will require additional metadata including memory keys and large length fields.  Efficient scatter/gather operation on buffers of varying complexity requires support for handling descriptors of varying size.  The logic required to handle variable-size descriptors will also enable other performance improvements, including descriptor block reads, prefetching, and caching, which will improve latency and PCIe link utilization.  On the completion side, support for block completion writes can also improve PCIe link utilization.
+The current fixed-size descriptor format used by Corundum is compact, but limited.  RDMA support will require additional metadata including memory keys and large length fields.  Efficient scatter/gather operation on buffers of varying complexity requires support for handling descriptors of varying size.  The logic required to handle variable-size descriptors will also enable other performance improvements, including descriptor block reads, prefetching, and caching, which will improve latency and PCIe link utilization.  On the completion and event side, support for completion block writes can also improve PCIe link utilization.
 
 Variable-length descriptor support can also be used to provide arbitrary metadata to on-FPGA applications as well as for transferring inline packet headers for LSO.
 
 ## Unified DMA address space
 
-A unified DMA address space provides the same address layout to the host, the RDMA stack, and any on-FPGA application logic.  With a unified address space, physical addresses for host buffers and on-card buffers can be directly passed to application logic and mixed in DMA scatter lists without any additional translation.
+A unified DMA address space provides the same address layout to the host, the RDMA stack, and any on-FPGA application logic.  With a unified address space, physical addresses for host buffers and on-card buffers can be directly passed to application logic and mixed in DMA scatter lists without any additional translation or other special treatment.
 
 This feature works by first exposing the on-board DRAM/on-package HBM in a single large PCIe BAR, and then routing DMA transfer requests internally to the appropriate DMA interface module based on whether the requested address falls inside of the BAR window.
 
