@@ -1,0 +1,46 @@
+To support in-network computing, a number of architectural changes will be required.  The first is to implement RDMA as a first-class feature, in a way that is accessible from both the host as well as on-FPGA application logic.  Second is to provide a unified DMA address space that includes both host memory and on-board DRAM or on-package HBM.  Third is to implement a user application region with various hooks into the DMA infrastructure, datapath, and other components.  The goal is to make these changes without sacrificing the set of features and devices currently supported by Corundum.
+
+A block diagram of the future architecture of Corundum is shown here:
+
+[[images/block_rdma.svg]]
+
+## RDMA
+
+Properly implementing RDMA on Corundum in the form of RoCEv2 will require a significant overhaul of the NIC datapath.  Components to handle RoCEv2 packet headers and queue pair state information will need to be implemented.  Changes to the descriptor format will be necessary to include the necessary metadata.  Additionally, new checksum computation modules will be required to compute IP, UDP, and TCP checksums for packets generated on the FPGA, independent of the host network stack.
+
+The goal is to make the RDMA stack visible to both software on the host as well as application logic on the FPGA, such that both the host and the application logic can issue RDMA operations.  Additionally, the unified DMA address space will enable RDMA operations on buffers located in both host memory and on-card memory.
+
+The RDMA stack will have to be designed in such a way that the transmit schedulers can control all outgoing packets on a per-QP basis, potentially opening the door to hardware flow control and congestion control techniques for RDMA traffic.  Additionally, the RDMA functionality will be controlled via verilog parameters so it can be disabled to save logic resources, which may be especially important for smaller devices.
+
+The RDMA implementation in hardware will be complemented with a software stack.  Ideally, the software stack will be compatible with MPI and other higher-level interface libraries to support existing applications that use RDMA directly or MPI over RDMA.
+
+## Variable-length descriptors
+
+The current fixed-size descriptor format used by Corundum is compact, but limited.  RDMA support will require additional metadata including memory keys and large length fields.  Efficient scatter/gather operation on buffers of varying complexity requires support for handling descriptors of varying size.  The logic required to handle variable-size descriptors will also enable other performance improvements, including descriptor block reads, prefetching, and caching, which will improve latency and PCIe link utilization.  On the completion side, support for block completion writes can also improve PCIe link utilization.
+
+Variable-length descriptor support can also be used to provide arbitrary metadata to on-FPGA applications as well as for transferring inline packet headers for LSO.
+
+## Unified DMA address space
+
+A unified DMA address space provides the same address layout to the host, the RDMA stack, and any on-FPGA application logic.  With a unified address space, physical addresses for host buffers and on-card buffers can be directly passed to application logic and mixed in DMA scatter lists without any additional translation.
+
+This feature works by first exposing the on-board DRAM/on-package HBM in a single large PCIe BAR, and then routing DMA transfer requests internally to the appropriate DMA interface module based on whether the requested address falls inside of the BAR window.
+
+Implementing a unified address space primarily requires construction of a multiplexer module that can connect multiple DMA interface modules to the same DMA RAM, performing arbitration on a per-segment basis for maximum throughput.  Some modifications to the DMA interface modules may help to reduce utilization and improve sharing efficiency.  Addition of a loopback RAM permits the DMA subsystem to copy data within the unified address space, including card-to-host, host-to-card, card-to-card, host-to-host, and peer-to-peer.
+
+## Application logic
+
+A Verilog module for application logic will be integrated into Corundum.  The module will provide a number of interfaces to the RDMA stack, datapath, and DMA subsystem.  Various types of application logic, including HDL, HLS, and P4, can make use of these interfaces to send and receive packets, modify incoming and outgoing packets, issue and terminate RDMA operations, access on-card memory, utilize the DMA subsystem to on-card memory or host memory, and interact with application software on the host system.
+
+* AXI-lite slave interface to access NIC registers
+* AXI-lite master interface for configuration (separate BAR or shared BAR)
+* AXI slave interface to access on-card memory
+* DMA subsystem port to perform DMA operations on unified address space (transparently target both host and on-card memory)
+* AXI stream ports to access packet data on-the-wire
+* Current PTP time from hardware clock
+* Additional interfaces for flow control and packet drop reporting on TX
+* Additional interfaces to datapath and RDMA stack (interrupts, doorbells, etc.)
+
+## Shared interface datapath
+
+The current architecture of Corundum associates the majority of the datapath with each physical port, even when multiple ports are associated with a single interface.  The advantage of this is that it reduces interference and head-of-line blocking between ports.  However, it is not compatible with all of the shared state required in the RDMA stack, so the datapath must be moved into the interface and shared between the ports.  This will require internal flow control to prevent head-of-line blocking between ports.  But, this has the potential to reduce resource consumption by sharing control logic, as well as potentially supporting run-time switching between a single 100G link and multiple 10G/25G links.
