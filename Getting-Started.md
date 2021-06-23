@@ -27,7 +27,7 @@ It is recommended to install the required system packages via the system package
 
 Once the packages are installed, you should be able to run the tests.  There are several ways to do this.
 
-First, all tests can be run by runing `tox` in the repo root.  In this case, tox will set up a python virtual environment and install all python dependencies inside the virtual environment.
+First, all tests can be run by runing `tox` in the repo root.  In this case, tox will set up a python virtual environment and install all python dependencies inside the virtual environment.  Additionally, tox will run pytest as `pytest -n auto` so it will run tests in parallel on multiple CPUs.
 
     $ cd /path/to/corundum/
     $ tox
@@ -46,7 +46,7 @@ First, all tests can be run by runing `tox` in the repo root.  In this case, tox
       py39: commands succeeded
       congratulations :)
 
-Second, all tests can be run by running `pytest` in the repo root.
+Second, all tests can be run by running `pytest` in the repo root.  Running as `pytest -n auto` is recommended to run multiple tests in parallel on multiple CPUs.
 
     $ cd /path/to/corundum/
     $ pytest -n auto
@@ -77,7 +77,7 @@ Second, all tests can be run by running `pytest` in the repo root.
     Results (797.62s):
           38 passed
 
-Third, groups of tests can be run by running `pytest` in a subdirectory.
+Third, groups of tests can be run by running `pytest` in a subdirectory.  Running as `pytest -n auto` is recommended to run multiple tests in parallel on multiple CPUs.
 
     $ cd /path/to/corundum/fpga/common/tb/rx_hash
     $ pytest -n 4
