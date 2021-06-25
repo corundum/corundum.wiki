@@ -1,10 +1,16 @@
-Corundum was first publicly announced at the OptSys workshop at Sigcomm in August 2019, and published at FCCM in May 2020.  It is now appropriate to consider the future direction of Corundum both as a project and as a community.  In its current incarnation, Corundum is a high-performance NIC with a handful of specialized features.  One potential path forward is to transform Corundum from a NIC into a powerful platform for in-network computing, which can integrate custom application logic alongside a high-performance datapath.
+Corundum was first publicly announced at the OptSys workshop at Sigcomm in August 2019 and published at FCCM in May 2020.  It is now an appropriate time to consider the future direction of Corundum both as a project and as a community.  In its current incarnation, Corundum is a high-performance NIC with a handful of specialized features.  One potential path forward is to transform Corundum from a NIC into a powerful platform for in-network computing, which can integrate custom application logic alongside a high-performance datapath.
+
+
 
 To support in-network computing, a number of architectural changes will be required.  The first is to implement RDMA as a first-class feature, in a way that is accessible from both the host as well as on-FPGA application logic.  Second is to provide a unified DMA address space that includes both host memory and on-board DRAM or on-package HBM.  Third is to implement a user application region with various hooks into the DMA infrastructure, datapath, and other components.  The goal is to make these changes without sacrificing the core set of features and devices currently supported by Corundum.
 
 A block diagram of a starting point for the future architecture of Corundum is shown below.
 
 [[images/block_rdma.svg]]
+
+A description of some of the key features are detailed below.
+
+Implementing all of these features, especially RDMA, is going to require a team effort.  If you are interested in getting involved in some way, please see the [[new contributor guide]].
 
 ## RDMA
 
