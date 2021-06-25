@@ -4,13 +4,9 @@ Corundum was first publicly announced at the OptSys workshop at Sigcomm in Augus
 
 To support in-network computing, a number of architectural changes will be required.  The first is to implement RDMA as a first-class feature, in a way that is accessible from both the host as well as on-FPGA application logic.  Second is to provide a unified DMA address space that includes both host memory and on-board DRAM or on-package HBM.  Third is to implement a user application region with various hooks into the DMA infrastructure, datapath, and other components.  The goal is to make these changes without sacrificing the core set of features and devices currently supported by Corundum.
 
-A block diagram of a starting point for the future architecture of Corundum is shown below.
+A block diagram of a starting point for the future architecture of Corundum is shown below, and some of the key features are detailed in the following sections.  Implementing all of these features, especially RDMA, is going to require a team effort.  If you are interested in getting involved in some way, please see the [[new contributor guide]].
 
 [[images/block_rdma.svg]]
-
-A description of some of the key features are detailed below.
-
-Implementing all of these features, especially RDMA, is going to require a team effort.  If you are interested in getting involved in some way, please see the [[new contributor guide]].
 
 ## RDMA
 
