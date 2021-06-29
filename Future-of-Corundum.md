@@ -10,9 +10,9 @@ A block diagram of a starting point for the future architecture of Corundum is s
 
 ## RDMA
 
-A full-featured implementation of RDMA on Corundum in the form of RoCEv2 will require a significant overhaul of the NIC datapath.  Components to handle RoCEv2 packet headers, queue pair state information, and protection domains will need to be implemented.  Changes to the descriptor format will be necessary to include the necessary metadata.  Additionally, new checksum computation modules will be required to compute IP, UDP, and TCP checksums for packets generated on the FPGA, independent of the host network stack.
+A full-featured implementation of RDMA on Corundum in the form of RoCEv2 will require a significant overhaul of the NIC datapath.  Components to handle RoCEv2 packet headers, queue pair state information, and protection domains will need to be implemented.  Changes to the descriptor format will be necessary to include additional metadata fields.  New checksum computation modules will also be required to compute IP, UDP, and TCP checksums for packets generated on the FPGA, independent of the host network stack.
 
-The primary goal is to make the RDMA stack visible to both software on the host as well as application logic on the FPGA, such that both the host and the application logic can issue RDMA operations.  Additionally, the unified DMA address space will enable RDMA operations on buffers located in both host memory and on-card memory.
+The primary goal is to make the RDMA stack visible to both software on the host as well as application logic on the FPGA, such that both the host and the application logic can issue and terminate RDMA operations.  Additionally, the unified DMA address space will enable RDMA operations on buffers located in both host memory and on-card memory.
 
 The RDMA stack will have to be designed in such a way that the transmit schedulers can control all outgoing packets on a per-queue-pair basis, potentially enabling hardware flow control and congestion control techniques for RDMA traffic.  Additionally, the hardware RDMA functionality will be controlled via Verilog parameters so it can be disabled to save logic resources, which may be especially important for smaller devices.
 
