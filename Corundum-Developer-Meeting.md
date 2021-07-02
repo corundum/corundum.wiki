@@ -1,8 +1,8 @@
 The first Corundum developer meeting will be held via Zoom on Monday, July 12 at 9:00 AM PDT (4:00 PM UTC).
 
-The main topic of the meeting is the [[Future-of-Corundum]], both as a project and as a community. In particular, I will be discussing how to convert Corundum from a relatively basic NIC into a powerful platform for in-network computing, including support for RDMA, on-FPGA application logic, and a unified address space encompassing both host memory and on-card DRAM/HBM.
+The main topic of the meeting is the [[Future of Corundum]], both as a project and as a community. In particular, I will be discussing how to convert Corundum from a relatively basic NIC into a powerful platform for in-network computing, including support for RDMA, on-FPGA application logic, and a unified address space encompassing both host memory and on-card DRAM/HBM.
 
-Read more about the future of Corundum here: [[Future-of-Corundum]]
+Read more about the future of Corundum here: [[Future of Corundum]]
 
 ## Meeting Details
 
