@@ -4,6 +4,8 @@ The main topic of the meeting is the [[Future of Corundum]], both as a project a
 
 Read more about the future of Corundum here: [[Future of Corundum]]
 
+Also, implementing all of these features, especially RDMA, is going to require a team effort. If you are interested in getting involved in some way, please see the [[new contributor guide]].
+
 ## Meeting Details
 
 Topic: Corundum Developer Meeting
