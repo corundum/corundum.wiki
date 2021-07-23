@@ -1,6 +1,6 @@
-The first Corundum developer meeting will be held via Zoom on Monday, July 12 at 9:00 AM PDT (4:00 PM UTC).
+The bi-weekly Corundum developer meeting is held via Zoom starting on Monday, July 26 at 9:00 AM PDT (4:00 PM UTC) and repeating every other week.
 
-The main topic of the meeting is the [[Future of Corundum]], both as a project and as a community. In particular, I will be discussing how to convert Corundum from a relatively basic NIC into a powerful platform for in-network computing, including support for RDMA, on-FPGA application logic, and a unified address space encompassing both host memory and on-card DRAM/HBM.
+At the meetings, we will split the time between a presentation on some aspect of RDMA/RoCE, followed by technical discussion and status updates.
 
 Read more about the future of Corundum here: [[Future of Corundum]]
 
@@ -9,7 +9,7 @@ Also, implementing all of these features, especially RDMA, is going to require a
 ## Meeting Details
 
 Topic: Corundum Developer Meeting
-Time: Jul 12, 2021 09:00 AM Pacific Time (US and Canada)
+Time: Jul 26, 2021 09:00 AM Pacific Time (US and Canada)
 
 Join Zoom Meeting: https://ucsd.zoom.us/j/94871106964?pwd=dHg2UGU3WDBXOHU0NEdITkVYdGVSUT09
 
