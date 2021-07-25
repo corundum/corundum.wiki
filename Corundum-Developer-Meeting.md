@@ -6,6 +6,10 @@ Read more about the future of Corundum here: [[Future of Corundum]]
 
 Also, implementing all of these features, especially RDMA, is going to require a team effort. If you are interested in getting involved in some way, please see the [[new contributor guide]].
 
+Meeting slides will be available here: https://drive.google.com/drive/folders/1HQZbZuyrZUGvSrOGSyLPSmvOJY9ptHqO?usp=sharing
+
+Recordings will be available here: https://www.youtube.com/playlist?list=PLV-OBCE-6KmB0mQvjWgagQGXsuvyLBxxd
+
 ## Meeting Details
 
 Topic: Corundum Developer Meeting
