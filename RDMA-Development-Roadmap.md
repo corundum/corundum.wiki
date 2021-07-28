@@ -11,6 +11,7 @@ Phase 1 of the development process includes all of the foundational components u
 * Scheduler section
 * Ingress and egress pipeline components (self-contained checksum offload and flow steering)
 * Generic PCIe interface/Intel device support
+* Segmentation offloading (LSO)
 
 ## Phase 2
 
