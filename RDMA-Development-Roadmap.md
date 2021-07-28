@@ -5,8 +5,8 @@ Support for RDMA in the form of RoCEv2 in Corundum requires the implementation o
 Phase 1 of the development process includes all of the foundational components upon which RDMA support will be built, including all significant architectural changes.  
 
 * Variable-length descriptor support (see [[RFC: Variable length descriptors]])
-* Unified DMA address space
-* Shared interface datapath
+* Unified DMA address space (including on-card DRAM and/or on-package HBM)
+* Shared interface datapath (including support for PFC)
 * Application section
 * Scheduler section
 * Ingress and egress pipeline components (self-contained checksum offload and flow steering)
