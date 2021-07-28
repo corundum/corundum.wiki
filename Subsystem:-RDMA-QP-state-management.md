@@ -12,11 +12,11 @@ Configuration information
 
 Connection state information
 
-* PSN
-* Expected PSN
-* MSN
-* Expected MSN
-* ACK scheduled status
+* PSN (TX)
+* Expected PSN (RX)
+* MSN (TX)
+* Expected MSN (RX)
+* ACK scheduled status (RX + TX)
 * etc.
 
 ## Phase 2
