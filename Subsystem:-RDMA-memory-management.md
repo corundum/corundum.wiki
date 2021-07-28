@@ -1,4 +1,4 @@
-Protection domains, memory regions, and address translation are important components of the RDMA hardware stack.  Since applications interfacing with the NIC operate in their own virtual address space, all pointers passed to the hardware must be translated to physical addresses.  Additionally, all accesses, both local and remote, must be verified against the registered memory windows.  
+Protection domains, memory regions, and address translation are important components of the RDMA hardware stack.  Since applications interfacing with the NIC operate in their own virtual address space, all pointers passed to the hardware must be translated to physical addresses.  Additionally, all accesses, both local and remote, must be verified against the registered memory windows.  See sections 10.2.3 and 10.6 of Volume 1 of the Infiniband specification (https://cw.infinibandta.org/document/dl/8567)
 
 The memory management implementation will process all DMA transfer requests, verifying that each request and associated lkey/rkey falls within the target memory region and performing the appropriate address translation.
 
