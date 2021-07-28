@@ -1,4 +1,4 @@
-In the Corundum datapath, RoCEv2 packet headers will be processed separately from the payload data.  
+In the Corundum datapath, RoCEv2 packet headers will be processed separately from the payload data.  The packet formats are detailed in Chapter 9 and Annex A17 of Volume 1 of the Infiniband specification (https://cw.infinibandta.org/document/dl/8567)
 
 Incoming packets will have the headers duplicated, with the entire packet written into scratchpad RAM and a copy of the headers handed off to the RoCEv2 header parser.  The DMA engine can then read the entire packet or only the packet payload as necessary.  The RoCEv2 header parser must extract the relevant fields from all packet headers, including Ethernet, IP, UDP, BTH, all extension headers required by the opcode, and any immediate data.  The header parser must be able to handle IPv4, IPv6, and at least one VLAN tag.
 
