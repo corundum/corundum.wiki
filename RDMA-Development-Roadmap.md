@@ -1,5 +1,13 @@
 Support for RDMA in the form of RoCEv2 in Corundum requires the implementation of many different functionalities, and several of these will require architectural changes to Corundum.  Therefore, splitting the development into several phases is necessary to streamline the development process and enable incremental development and integration.  
 
+Subsystem pages:
+
+* [[Subsystem: Ingress and egress pipelines]]
+* [[Subsystem: RDMA header processing]]
+* [[Subsystem: RDMA memory management]]
+* [[Subsystem: RDMA QP state management]]
+* [[Subsystem: RDMA transport]]
+
 ## Phase 1
 
 Phase 1 of the development process includes all of the foundational components upon which RDMA support will be built, including all significant architectural changes.  
