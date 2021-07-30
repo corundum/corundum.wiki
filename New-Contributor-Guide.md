@@ -16,5 +16,6 @@ Note: survey responses do not constitute a commitment to actually do anything.
 
 ## Next steps
 
+* Consider attending the next [[corundum developer meeting]]
 * Set up development environment; see [[getting started]]
 * Procure compatible FPGA board; see [[device list]]
