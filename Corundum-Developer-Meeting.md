@@ -1,5 +1,7 @@
 The bi-weekly Corundum developer meeting is held via Zoom starting on Monday, July 26 at 9:00 AM PDT (4:00 PM UTC) and repeating every other week.
 
+Google calendar event: https://calendar.google.com/event?action=TEMPLATE&tmeid=cTRwanB2cXVuNGtnY25maTVjMDNvcDJidjBfMjAyMTA4MDlUMTYwMDAwWiBqZm9yZW5jaUBlbmcudWNzZC5lZHU&tmsrc=jforenci%40eng.ucsd.edu&scp=ALL
+
 At the meetings, we will split the time between a presentation on some aspect of RDMA/RoCE, followed by technical discussion and status updates.
 
 Read more about the future of Corundum here: [[Future of Corundum]]
