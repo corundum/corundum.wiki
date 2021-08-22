@@ -1,3 +1,7 @@
+# Join the Corundum community
+
+To stay up to date with the latest developments and get support, consider joining the [mailing list](https://groups.google.com/d/forum/corundum-nic) and [slack workspace](https://join.slack.com/t/corundumworkspace/shared_invite/zt-tj5azsbm-V9LV8L7ugSRDBpe2JiPKMA).  Also see the [[new contributor guide]].
+
 # Setting up the FPGA development environment
 
 Corundum currently uses [Icarus Verilog](http://iverilog.icarus.com/) and [cocotb](https://github.com/cocotb/cocotb) for simulation.  Linux is the recommended operating system for a development environment due to the use of symlinks (which can cause problems on Windows), however WSL may also work well.  The required system packages are:
