@@ -1,4 +1,4 @@
-If you are interested in getting involved with Corundum, please follow the two steps below.
+If you are interested in getting involved with Corundum, please follow the steps below.
 
 ## Step 1
 
