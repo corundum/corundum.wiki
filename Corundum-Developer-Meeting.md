@@ -10,7 +10,7 @@ Also, implementing all of these features, especially RDMA, is going to require a
 
 Meeting slides will be available here: https://drive.google.com/drive/folders/1HQZbZuyrZUGvSrOGSyLPSmvOJY9ptHqO?usp=sharing
 
-Recordings will be available here: https://www.youtube.com/playlist?list=PLV-OBCE-6KmB0mQvjWgagQGXsuvyLBxxd
+Recordings will be available here: https://www.youtube.com/playlist?list=PLV-OBCE-6KmBJn3HBHTeWHVtGTUuSo5-m
 
 ## Meeting Details
 
