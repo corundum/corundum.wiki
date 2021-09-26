@@ -35,6 +35,7 @@ This table contains a summary of the design variants in the repository and some 
 | ADM-PCIE-9V3 | mqnic      | 2x1    | 256 |  8K |  9K | 100G | Y     |
 | ExaNIC X10   | mqnic      | 2x1    | 256 |  1K |  9K |  10G | Y     |
 | ExaNIC X25   | mqnic      | 2x1    | 256 |  8K |  9K |  10G | Y     |
+| ExaNIC X25   | mqnic      | 2x1    | 256 |  8K |  9K |  25G | Y     |
 | fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  9K |  10G | Y     |
 | fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  9K |  25G | Y     |
 | fb2CG@KU15P  | mqnic      | 2x1    | 256 |  8K |  9K | 100G | Y     |
