@@ -1,4 +1,4 @@
-The bi-weekly Corundum developer meeting is held via Zoom starting on Monday, July 26 at 9:00 AM PDT (4:00 PM UTC) and repeating every other week.
+The bi-weekly Corundum developer meeting is held via Zoom starting on Monday, July 26 at 9:00 AM PDT (currently 5:00 PM UTC) and repeating every other week.
 
 Google calendar event: https://calendar.google.com/event?action=TEMPLATE&tmeid=M2E4bTVicDhycWk0cjVxaHFrdWo1aTA2M2hfMjAyMTA3MTJUMTYwMDAwWiBjX3RhMW5nYTI2Z2Q3cTUyM2k3N21sMjZ1YWwwQGc&tmsrc=c_ta1nga26gd7q523i77ml26ual0%40group.calendar.google.com&scp=ALL
 
