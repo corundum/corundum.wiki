@@ -15,7 +15,7 @@ Recordings will be available here: https://www.youtube.com/playlist?list=PLV-OBC
 ## Meeting Details
 
 Topic: Corundum Developer Meeting
-Time: Jul 26, 2021 09:00 AM Pacific Time (US and Canada)
+Time: January 3, 2022 09:00 AM Pacific Time (US and Canada)
 
 Join Zoom Meeting: https://ucsd.zoom.us/j/94871106964?pwd=dHg2UGU3WDBXOHU0NEdITkVYdGVSUT09
 
