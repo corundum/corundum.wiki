@@ -42,11 +42,13 @@ Supporting new targets that utilize an already-supported FPGA architecture is us
 
 Priority: high priority, medium term
 
-Status: Procuring hardware
+Status: Operational at 10G on Stratix 10 MX dev kit (H-tile, -3 speed grade) at PCIe gen 3 x8.  TODO: PCIe gen 3 x16 on H-tile, timing optimizations, P-tile, and Arria 10 PCIe IP core models and shims.
 
-Intel Stratix 10 and Agilex can provide a PCIe gen 4 x16 interface to the host, double the bandwidth of the gen 3x16 or gen 4 x8 interfaces available on Xilinx UltraScale+ devices.  
+Intel Stratix 10 and Agilex can provide a PCIe gen 4 x16 interface to the host, double the bandwidth of the gen 3x16 or gen 4 x8 interfaces available on Xilinx UltraScale+ devices.
 
-Implementation requires writing simulation models for Intel FPGA PCIe IP cores, creating variants of the DMA interface components that support the Intel FPGA PCIe interface, and creating additional modules for handling PCIe TLPs (FIFOs, multiplexers, demultiplexers, etc.).  
+Implementation requires writing simulation models for Intel FPGA PCIe IP cores, creating variants of the DMA interface components that support the Intel FPGA PCIe interface, and creating additional modules for handling PCIe TLPs (FIFOs, multiplexers, demultiplexers, etc.).
+
+Updated on 11/7/2021: Operational at 10G on Stratix 10 MX dev kit (H-tile, -3 speed grade) at PCIe gen 3 x8
 
 ### 2.2. Zynq MPSoC
 
@@ -74,7 +76,7 @@ I2C access to optical transceivers is a useful feature for diagnostics, but it i
 
 Priority: high priority, medium term
 
-Status: Working on most boards that have EEPROMs, needs work for BMC interface on Alveo boards and fb2CG.
+Status: Working on most boards
 
 Persistent MAC addresses are very convenient when deploying at scale.  When possible, the driver should be able to read a MAC address or set of MAC addresses from all target boards.  Currently implemented for most supported boards, but also needs some work.  Only I2C EEPROM support is currently implemented. Boards that expose this information via other means require additional work.  
 
@@ -84,7 +86,7 @@ Updated on 3/4/2021: Silicom Gecko BMC now supported for persistent MAC addresse
 
 ### 3.3. In-band firmware updates
 
-Status: Working for most boards
+Status: Working for most Xilinx boards
 
 Firmware updates over PCI express are very convenient when deploying at scale.  If possible, the driver should be able to read and write the configuration flash on all target boards.  Currently works on all current boards that provide direct flash access.
 
