@@ -18,11 +18,15 @@ The RDMA stack will have to be designed in such a way that the transmit schedule
 
 The RDMA implementation in hardware will be complemented with a software stack.  Ideally, the software stack will be compatible with MPI and other higher-level interface libraries to support existing applications that use RDMA directly or MPI over RDMA.
 
+Status: TODO
+
 ## Variable-length descriptors
 
 The second major modification is the implementation of variable-length descriptor support.  The current fixed-size descriptor format used by Corundum is compact, but limited.  RDMA support will require additional metadata including memory keys and large length fields.  Efficient scatter/gather operation on buffers of varying complexity requires support for handling descriptors of varying size.  The logic required to handle variable-size descriptors will also enable other performance improvements, including descriptor block reads, prefetching, and caching; ultimately improving latency and PCIe link utilization.  On the completion and event side, support for completion block writes can also improve PCIe link utilization.
 
 Variable-length descriptor support can also be used to provide arbitrary metadata to application logic implemented on the FPGA as well as for transferring inline packet headers for segmentation offloading.
+
+Status: TODO
 
 ## Unified DMA address space
 
@@ -31,6 +35,8 @@ A key aspect of the new architecture is a unified address space.  A unified addr
 This powerful feature works by first exposing the on-board DRAM/on-package HBM in a single large PCIe BAR, and then routing DMA transfer requests internally to the appropriate DMA interface module based on whether the requested address falls inside of the BAR window.
 
 Implementing a unified address space requires construction of a multiplexer module that can connect multiple DMA interface modules to the same DMA RAM, performing arbitration on a per-segment basis for maximum throughput.  Some modifications to the DMA interface modules may help to improve efficiency.  Addition of a loopback RAM permits the DMA subsystem to copy data within the unified address space, including card-to-host, host-to-card, card-to-card, host-to-host, and peer-to-peer.
+
+Status: TODO
 
 ## Application logic
 
@@ -45,6 +51,10 @@ The proposed new architecture will have a Verilog module for application logic. 
 * Additional interfaces for flow control and packet drop reporting on TX (TBD)
 * Additional interfaces to datapath and RDMA stack (interrupts, doorbells, etc.) (TBD)
 
+Status: an initial version of the application block has been integrated into Corundum as of September 2021.
+
 ## Shared interface datapath
 
 The current architecture of Corundum associates the majority of the datapath with each physical port, even when multiple ports are associated with a single interface.  The advantage of this is that it reduces interference and head-of-line blocking between ports.  However, it is not compatible with all of the shared state required in the RDMA stack.  This means that the current Corundum datapath must be moved into the interface and shared between the ports.  This will require internal flow control to prevent head-of-line blocking between ports.  However, this change has the potential to reduce resource consumption by sharing control logic, as well as potentially supporting run-time switching between a single 100G link and multiple 10G/25G links.
+
+Status: an initial version of the shared interface datapath has been integrated into Corundum as of January 2022.
