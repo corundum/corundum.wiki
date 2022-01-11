@@ -20,7 +20,7 @@ Status: preparing request for comments on descriptor format
 
 Variable-length descriptor support opens the door for much more expressive descriptors, including improved scatter/gather support, metadata support, as well as inline headers and packets. Logic required to implement variable-length descriptor handling can also provide descriptor read batching, prefetch, and caching, which further improves PCIe link utilization.
 
-Supporting variable-length descriptors will require a significant rewrite of the descriptor handling and queue management components.  It will also require changing the descriptor and/or completion formats.  
+Supporting variable-length descriptors will require a significant rewrite of the descriptor handling and queue management components.  It will also require changing the descriptor and/or completion formats.
 
 ### 1.2. Metadata
 
@@ -28,9 +28,25 @@ Priority: high priority, medium term
 
 Status: needs variable-length descriptors
 
-Support for per-packet metadata enables efficient communication between hardware packet processing modules and host software.  Variable-length descriptors provide the capability to exchange per-packet metadata with the host system, metadata support on the datapath provides this information to other components on the FPGA.  
+Support for per-packet metadata enables efficient communication between hardware packet processing modules and host software.  Variable-length descriptors provide the capability to exchange per-packet metadata with the host system, metadata support on the datapath provides this information to other components on the FPGA.
 
-Supporting metadata requires variable-length descriptors as well as changes to the datapath modules to include metadata fields.  New FIFOs may need to be developed to efficiently handle metadata, especially for designs that use narrower datapaths (10G and 25G).  
+Supporting metadata requires variable-length descriptors as well as changes to the datapath modules to include metadata fields.  New FIFOs may need to be developed to efficiently handle metadata, especially for designs that use narrower datapaths (10G and 25G).
+
+### 1.2 Application section
+
+Priority: high priority, short term
+
+Status: initial implementation complete
+
+Support for custom application logic integrated alongside the core datapath, providing access to packet traffic, DMA engine, and other resources.
+
+### 1.3. Shared interface datapath
+
+Priority: high priority, short term
+
+Status: initial implementation complete, internal flow control is TODO
+
+Move datapath logic from port module into interface modules.  This is necessary for implementing more complex protocols such as RDMA, and it should also serve to reduce resoruce consumption for large port counts.
 
 ## 2. Device support
 
