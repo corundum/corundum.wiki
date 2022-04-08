@@ -70,11 +70,13 @@ Updated on 11/7/2021: Operational at 10G on Stratix 10 MX dev kit (H-tile, -3 sp
 
 Priority: medium priority, medium term
 
-Status: working on AXI interface and petalinux bring-up.  Driver has been updated to isolate PCI-specific code in preparation for addition of platform device support.
+Status: Done
 
 Support running Corundum on Zynq (and possibly other SoC devices) with the internal hard CPU cores as the host, instead of connecting to a host over PCI express.  
 
 Implementation requires modifying the drivers to operate as platform device drivers in addition to PCI device drivers, writing new DMA interface components that support AXI instead of PCIe, as well as possible organizational and/or build system changes to support the IPI flow and petalinux.  
+
+Update on 4/8/2022: Driver updated to add platform device support, AXI DMA interface modules integrated, and an example design for ZCU106 added along with petalinux build automation.
 
 ## 3. Management Features
 
