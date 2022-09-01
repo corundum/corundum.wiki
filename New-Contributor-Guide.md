@@ -6,7 +6,7 @@ Join the Corundum mailing list here: https://groups.google.com/d/forum/corundum-
 
 ## Step 2
 
-Join the Corundum slack workspace here: https://join.slack.com/t/corundumworkspace/shared_invite/zt-tj5azsbm-V9LV8L7ugSRDBpe2JiPKMA
+Join the Corundum zulip here: https://corundum.zulipchat.com/
 
 ## Step 3
 
