@@ -1,4 +1,6 @@
-The bi-weekly Corundum developer meeting is held via Zoom with a session on Monday, March 14 at 9:00 AM PDT (currently 16:00 UTC) and repeating every other week.
+The bi-weekly Corundum developer meeting is held via Zoom with a session on Monday, January 15, 2024 at 9:00 AM PDT (currently 16:00 UTC) and repeating every other week.
+
+Survey for scheduling the meetings for 2024: https://forms.gle/TpeC761Uzm6UrLG16
 
 Google calendar event: https://calendar.google.com/event?action=TEMPLATE&tmeid=NDJhNWhmMmI5NDhwcWdnamQ0MnUycjI4ZTRfMjAyMjAxMDNUMTcwMDAwWiBjX3RhMW5nYTI2Z2Q3cTUyM2k3N21sMjZ1YWwwQGc&tmsrc=c_ta1nga26gd7q523i77ml26ual0%40group.calendar.google.com&scp=ALL
 
@@ -15,7 +17,7 @@ Recordings will be available here: https://www.youtube.com/playlist?list=PLV-OBC
 ## Meeting Details
 
 Topic: Corundum Developer Meeting
-Time: March 14, 2022 09:00 AM Pacific Time (US and Canada)
+Time: January 15, 2024 09:00 AM Pacific Time (US and Canada)
 
 Join Zoom Meeting: https://ucsd.zoom.us/j/94871106964?pwd=dHg2UGU3WDBXOHU0NEdITkVYdGVSUT09
 
