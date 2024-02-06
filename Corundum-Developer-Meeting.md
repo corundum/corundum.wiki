@@ -1,8 +1,6 @@
-The bi-weekly Corundum developer meeting is held via Zoom with a session on Monday, January 15, 2024 at 9:00 AM PDT (currently 16:00 UTC) and repeating every other week.
+The bi-weekly Corundum developer meeting is held via Zoom with two sessions on the first Wednesday of every month, one at 9:00 AM PDT (currently 16:00 UTC) and a second at 9:00 PM (currently 04:00 UTC on Thursday).
 
-Survey for scheduling the meetings for 2024: https://forms.gle/TpeC761Uzm6UrLG16
-
-Google calendar event: https://calendar.google.com/event?action=TEMPLATE&tmeid=NDJhNWhmMmI5NDhwcWdnamQ0MnUycjI4ZTRfMjAyMjAxMDNUMTcwMDAwWiBjX3RhMW5nYTI2Z2Q3cTUyM2k3N21sMjZ1YWwwQGc&tmsrc=c_ta1nga26gd7q523i77ml26ual0%40group.calendar.google.com&scp=ALL
+Google calendar: https://calendar.google.com/calendar/embed?src=6784b9ed971221ccfe78513753b3743d24db63ef75a657bdddade1f5e2fd9d2c%40group.calendar.google.com
 
 At the meetings, we will split the time between a presentation on some aspect of RDMA/RoCE, followed by technical discussion and status updates.
 
