@@ -1,4 +1,4 @@
-The bi-weekly Corundum developer meeting is held via Zoom with two sessions on the first Wednesday of every month, one at 9:00 AM PDT (currently 16:00 UTC) and a second at 9:00 PM (currently 04:00 UTC on Thursday).
+The bi-weekly Corundum developer meeting is held via Zoom with two sessions on the first Wednesday of every month, one at 9:00 AM PDT (currently 17:00 UTC) and a second at 9:00 PM (currently 05:00 UTC on Thursday).
 
 Google calendar: https://calendar.google.com/calendar/embed?src=6784b9ed971221ccfe78513753b3743d24db63ef75a657bdddade1f5e2fd9d2c%40group.calendar.google.com
 
